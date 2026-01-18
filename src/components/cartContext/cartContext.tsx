@@ -30,9 +30,9 @@ export default function CartContextProvider({children}:{children:ReactNode}) {
     if (!token) return;
     
     setIsLoadingNav(true)
-           const respoense = await fetch("http://localhost:3000/api/proxy?endpoint=cart", {
+           const respoense = await fetch("https://ecommerce.routemisr.com/api/v1/cart", {
              headers: {
-               "Authorization": `Bearer ${token}`
+               "token": token
              }
            });
              const data:CartResponse =await respoense.json()

@@ -1,17 +1,15 @@
 "use client";
-import Louding from "@/app/loading";
+import Loading from "@/components/ui/loading";
 import CartContextProvider, {
   CartContext,
 } from "@/components/cartContext/cartContext";
 import CheckOut from "@/components/checkOut/CheckOut";
 import { Button } from "@/components/ui/button";
 import { CartResponse } from "@/interFaces";
-import { Item } from "@radix-ui/react-navigation-menu";
 import { Loader, Trash2 } from "lucide-react";
 import Link from "next/link";
 import React, { useContext, useState } from "react";
 import toast from "react-hot-toast";
-import { json } from "stream/consumers";
 import { useAuth } from "@/hooks/useAuth";
 
 export default function Cart() {
@@ -35,11 +33,11 @@ export default function Cart() {
 
     setRemovingId(productId);
     const respoense = await fetch(
-      `http://localhost:3000/api/proxy?endpoint=cart/${productId}`,
+      `https://ecommerce.routemisr.com/api/v1/cart/${productId}`,
       {
         method: "DELETE",
         headers: {
-          Authorization: `Bearer ${token}`,
+          "token": token,
         },
       },
     );
@@ -62,12 +60,12 @@ export default function Cart() {
 
     setUbdatengId(productId);
     const respoense = await fetch(
-      `http://localhost:3000/api/proxy?endpoint=cart/${productId}`,
+      `https://ecommerce.routemisr.com/api/v1/cart/${productId}`,
       {
         method: "PUT",
         body: JSON.stringify({ count }),
         headers: {
-          Authorization: `Bearer ${token}`,
+          "token": token,
           "content-type": "application/json",
         },
       },
@@ -77,7 +75,7 @@ export default function Cart() {
     console.log(data);
 
     if (data.status == "success") {
-      toast.success("product quantity ubdated successfully");
+      toast.success("product quantity updated successfully");
       setCartData(data);
     }
 
@@ -93,11 +91,11 @@ export default function Cart() {
 
     setIsClearing(true);
     const respoense = await fetch(
-      `http://localhost:3000/api/proxy?endpoint=cart`,
+      `https://ecommerce.routemisr.com/api/v1/cart`,
       {
         method: "DELETE",
         headers: {
-          Authorization: `Bearer ${token}`,
+          "token": token,
           "content-type": "application/json",
         },
       },
@@ -106,8 +104,8 @@ export default function Cart() {
     const data: CartResponse = await respoense.json();
     console.log(data);
 
-    if (data.message == "success") {
-      toast.success("product quantity ubdated successfully");
+    if (data.status == "success") {
+      toast.success("cart cleared successfully");
       setCartData(null);
     }
 
@@ -119,7 +117,7 @@ export default function Cart() {
   return (
     <>
       {isLoadingNav || typeof cartData?.data.products[0]?.product == "string" ? (
-        <Louding />
+        <Loading size="large" text="Loading cart..." fullScreen />
       ) : cartData?.numOfCartItems! > 0 ? (
         <div>
           <h1 className="text-3xl py-4 font-bold">Shopping Cart</h1>
@@ -158,14 +156,14 @@ export default function Cart() {
                           disabled={item.count == 1}
                           aria-label="decrease"
                           onClick={() =>
-                            ubdateCartItem(item.product.id, item.count - 1)
+                            ubdateCartItem(item.product._id, item.count - 1)
                           }
                           className=" border w-fit px-3 rounded-md  hover:bg-accent"
                         >
                           -
                         </button>
                         <p className="px-4">
-                          {ubdatengId == item.product.id ? (
+                          {ubdatengId == item.product._id ? (
                             <Loader className="animate-spin" />
                           ) : (
                             item.count
@@ -174,7 +172,7 @@ export default function Cart() {
                         <button
                           aria-label="increase"
                           onClick={() =>
-                            ubdateCartItem(item.product.id, item.count + 1)
+                            ubdateCartItem(item.product._id, item.count + 1)
                           }
                           className=" border w-fit px-3 rounded-md hover:bg-accent"
                         >
@@ -236,7 +234,7 @@ export default function Cart() {
           </div>
         </div>
       ) : (
-        <div className="flex min-h-[75] items-center justify-center flex-col">
+        <div className="flex min-h-[75vh] items-center justify-center flex-col">
           <h2 className="text-2xl my-4">your Cart Is Empty..</h2>
           <Link href={"/products"}>
             <Button>Add products to cart</Button>
