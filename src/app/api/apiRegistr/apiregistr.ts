@@ -1,6 +1,5 @@
 import { registerSchemValidation } from '@/scheme/register.scheme';
 import { Data } from '../../../interFaces/cart';
-import { redirect, useRouter } from 'next/navigation';
 
 export default async function signUp({data}:{data:registerSchemValidation}) {
 
@@ -19,8 +18,7 @@ export default async function signUp({data}:{data:registerSchemValidation}) {
       console.log(datab);
 
       if (datab.message === "success") {
-        redirect("/login"); 
-        return;
+        return { success: true, data: datab };
         
       } else {
         // Handle existing account error

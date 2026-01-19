@@ -3,12 +3,18 @@ import signUp from '@/app/api/apiRegistr/apiregistr'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import Loading from '@/components/ui/loading'
 import { registerSchema, registerSchemValidation } from '@/scheme/register.scheme'
 import { zodResolver } from '@hookform/resolvers/zod'
-import React from 'react'
+import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useRouter } from 'next/navigation'
+import toast from 'react-hot-toast'
 
 export default function Register() {
+  const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter()
+  
   const form = useForm<registerSchemValidation>(
     {
       resolver:zodResolver(registerSchema),
@@ -22,15 +28,28 @@ export default function Register() {
       }
     }
   )
-  // hendil onSubmit
+  
+  // handle onSubmit
   async function onSubmit(data:registerSchemValidation) {
+    setIsLoading(true)
     try {
-      await signUp({data});
+      const result = await signUp({data});
+      if (result.success) {
+        toast.success("Registration successful! Redirecting to login...");
+        // Show loading for 2 seconds then redirect
+        setTimeout(() => {
+          router.push("/login");
+        }, 2000);
+      }
     } catch (error) {
       console.error("Registration error:", error);
-      // You can add toast notification here
-      alert(error instanceof Error ? error.message : "Registration failed");
+      toast.error(error instanceof Error ? error.message : "Registration failed");
+      setIsLoading(false)
     }
+  }
+
+  if (isLoading) {
+    return <Loading size="large" text="Creating your account..." fullScreen />
   }
   
   return (
@@ -104,7 +123,9 @@ export default function Register() {
     </FormItem>
   )}
 />
-<Button variant={'default'} className='w-full'>Register</Button>
+<Button variant={'default'} className='w-full' type="submit" disabled={isLoading}>
+  {isLoading ? "Creating Account..." : "Register"}
+</Button>
       </form>
      </Form>
     </>

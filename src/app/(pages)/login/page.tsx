@@ -101,13 +101,22 @@ export default function Login() {
               </Button>
             </form>
 
-            <div className='text-center pt-2'>
+            <div className='text-center pt-2 space-y-2'>
               <Link
                 href='/forgot-password'
                 className='text-sm text-gray-600 hover:text-gray-900 underline'
               >
                 Forgot Password?
               </Link>
+              <div>
+                <span className='text-sm text-gray-600'>Don't have an account? </span>
+                <Link
+                  href='/register'
+                  className='text-sm text-blue-600 hover:text-blue-800 underline font-medium'
+                >
+                  Register
+                </Link>
+              </div>
             </div>
           </Form>
         </Card>
