@@ -35,11 +35,11 @@ export default function Cart() {
 
     setRemovingId(productId);
     const respoense = await fetch(
-      `http://localhost:3000/api/proxy?endpoint=cart/${productId}`,
+      `https://ecommerce.routemisr.com/api/v1/cart/${productId}`,
       {
         method: "DELETE",
         headers: {
-          Authorization: `Bearer ${token}`,
+          token: token,
         },
       },
     );
@@ -47,6 +47,10 @@ export default function Cart() {
     if (data.status == "success") {
       setCartData(data);
       toast.success("product deleted successfully");
+      // Refresh cart to get updated data
+      await getCart();
+    } else {
+      toast.error(data.message || "Failed to delete product");
     }
     console.log(data);
 
@@ -62,12 +66,12 @@ export default function Cart() {
 
     setUbdatengId(productId);
     const respoense = await fetch(
-      `http://localhost:3000/api/proxy?endpoint=cart/${productId}`,
+      `https://ecommerce.routemisr.com/api/v1/cart/${productId}`,
       {
         method: "PUT",
         body: JSON.stringify({ count }),
         headers: {
-          Authorization: `Bearer ${token}`,
+          token: token,
           "content-type": "application/json",
         },
       },
@@ -77,8 +81,12 @@ export default function Cart() {
     console.log(data);
 
     if (data.status == "success") {
-      toast.success("product quantity ubdated successfully");
+      toast.success("product quantity updated successfully");
       setCartData(data);
+      // Refresh cart to get updated data
+      await getCart();
+    } else {
+      toast.error(data.message || "Failed to update product");
     }
 
     setUbdatengId(null);
@@ -93,12 +101,11 @@ export default function Cart() {
 
     setIsClearing(true);
     const respoense = await fetch(
-      `http://localhost:3000/api/proxy?endpoint=cart`,
+      `https://ecommerce.routemisr.com/api/v1/cart`,
       {
         method: "DELETE",
         headers: {
-          Authorization: `Bearer ${token}`,
-          "content-type": "application/json",
+          token: token,
         },
       },
     );
@@ -106,9 +113,13 @@ export default function Cart() {
     const data: CartResponse = await respoense.json();
     console.log(data);
 
-    if (data.message == "success") {
-      toast.success("product quantity ubdated successfully");
+    if (data.status == "success" || data.message == "success") {
+      toast.success("Cart cleared successfully");
       setCartData(null);
+      // Refresh cart to confirm it's cleared
+      await getCart();
+    } else {
+      toast.error(data.message || "Failed to clear cart");
     }
 
     setIsClearing(false);
