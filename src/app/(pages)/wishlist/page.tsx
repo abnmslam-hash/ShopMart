@@ -27,7 +27,7 @@ export default function wishlist() {
         
         setRemovingId(productId);
 
-    const respoense = await fetch(`https://ecommerce.routemisr.com/api/v1/wishlist/${productId}`, {
+    const respoense = await fetch(`/api/proxy?endpoint=wishlist/${productId}`, {
         method: "DELETE",
         headers: {
           "token": token,

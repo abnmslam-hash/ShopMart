@@ -33,7 +33,7 @@ export default function Cart() {
 
     setRemovingId(productId);
     const respoense = await fetch(
-      `https://ecommerce.routemisr.com/api/v1/cart/${productId}`,
+      `/api/proxy?endpoint=cart/${productId}`,
       {
         method: "DELETE",
         headers: {
@@ -60,7 +60,7 @@ export default function Cart() {
 
     setUbdatengId(productId);
     const respoense = await fetch(
-      `https://ecommerce.routemisr.com/api/v1/cart/${productId}`,
+      `/api/proxy?endpoint=cart/${productId}`,
       {
         method: "PUT",
         body: JSON.stringify({ count }),
@@ -91,7 +91,7 @@ export default function Cart() {
 
     setIsClearing(true);
     const respoense = await fetch(
-      `https://ecommerce.routemisr.com/api/v1/cart`,
+      `/api/proxy?endpoint=cart`,
       {
         method: "DELETE",
         headers: {
