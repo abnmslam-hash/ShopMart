@@ -35,7 +35,7 @@ export default function WishlistContextProvider({ children }: { children: ReactN
 
     setIsLoading(true)
     try {
-      const response = await fetch(`/api/proxy?endpoint=wishlist`, {
+      const response = await fetch(`https://ecommerce.routemisr.com/api/v1/wishlist`, {
         headers: {
           "token": token,
         }

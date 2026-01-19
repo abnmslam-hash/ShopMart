@@ -1,5 +1,5 @@
 'use client'
-import Louding from '@/app/loading'
+import Loading from '@/components/ui/loading'
 import { WishlistContext } from '@/components/cartContext/WishlistContext'
 import { Button } from '@/components/ui/button'
 import { WishlistRespones } from '@/interFaces'
@@ -16,7 +16,7 @@ export default function wishlist() {
   const {WishlistData,isLoading,setWishlistData,getWishlist} = useContext(WishlistContext)
   
   if (!WishlistData || isLoading) {
-    return <Louding />
+    return <Loading size="large" text="Loading wishlist..." fullScreen />
   }
   
   async function removCartItem(productId: string) {
@@ -27,7 +27,7 @@ export default function wishlist() {
         
         setRemovingId(productId);
 
-    const respoense = await fetch(`/api/proxy?endpoint=wishlist/${productId}`, {
+    const respoense = await fetch(`https://ecommerce.routemisr.com/api/v1/wishlist/${productId}`, {
         method: "DELETE",
         headers: {
           "token": token,

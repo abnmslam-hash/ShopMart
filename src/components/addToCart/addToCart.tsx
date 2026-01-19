@@ -20,18 +20,22 @@ export default function AddToCart({ productId }: { productId: string }) {
     }
     
 setIsLoading(true)
-    const respons = await fetch(`http://localhost:3000/api/proxy?endpoint=cart`, {
+    const respons = await fetch(`https://ecommerce.routemisr.com/api/v1/cart`, {
       method: "POST",
       body: JSON.stringify({ productId }),
       headers: {
-        "Authorization": `Bearer ${token}`,
+        token: token,
         "content-type": "application/json",
       },
     });
     const data = await respons.json();
-    data.status == "success" && toast.success("product added successfully")
-    console.log(data);
-    setCartData(data)
+    if (data.status == "success") {
+        toast.success("product added successfully")
+        setCartData(data.data)
+        await getCart()
+    } else {
+        toast.error(data.message || "Failed to add product")
+    }
     setIsLoading(false)
   }
   return (
